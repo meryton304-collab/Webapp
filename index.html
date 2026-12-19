@@ -259,33 +259,6 @@
       box-shadow: inset 0 0 0 1px var(--green);
     }
 
-    .summary {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin: 4px 0 16px;
-      padding: 14px;
-      border-radius: 14px;
-      background: #f5f8f9;
-    }
-
-    .summary-label {
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .summary-price {
-      margin-top: 3px;
-      font-size: 22px;
-      font-weight: 900;
-    }
-
-    .secure {
-      color: #66806f;
-      font-size: 12px;
-      font-weight: 800;
-    }
-
     .submit {
       width: 100%;
       height: 54px;
@@ -380,7 +353,7 @@
       <aside class="order-card" aria-label="Sanal numara talebi">
         <div class="order-head">
           <h2>Numara Talebi</h2>
-          <p>Müsaitlik ve fiyat için WhatsApp üzerinden teyit edilir.</p>
+          <p>Müsaitlik için WhatsApp üzerinden teyit edilir.</p>
         </div>
 
         <div class="order-body">
@@ -388,11 +361,11 @@
             <label for="country">Ülke</label>
             <div class="select-wrap">
               <select id="country">
-                <option value="Türkiye" data-price="1">🇹🇷 Türkiye</option>
-                <option value="Amerika Birleşik Devletleri" data-price="1.25">🇺🇸 Amerika Birleşik Devletleri</option>
-                <option value="Birleşik Krallık" data-price="1.25">🇬🇧 Birleşik Krallık</option>
-                <option value="Almanya" data-price="1.15">🇩🇪 Almanya</option>
-                <option value="Fransa" data-price="1.15">🇫🇷 Fransa</option>
+                <option value="Türkiye">🇹🇷 Türkiye</option>
+                <option value="Amerika Birleşik Devletleri">🇺🇸 Amerika Birleşik Devletleri</option>
+                <option value="Birleşik Krallık">🇬🇧 Birleşik Krallık</option>
+                <option value="Almanya">🇩🇪 Almanya</option>
+                <option value="Fransa">🇫🇷 Fransa</option>
               </select>
               <span class="chevron">⌄</span>
             </div>
@@ -401,18 +374,10 @@
           <div class="field">
             <label>Kullanım süresi</label>
             <div class="duration-grid">
-              <button class="duration active" type="button" data-days="7" data-multiplier="1">7 gün</button>
-              <button class="duration" type="button" data-days="15" data-multiplier="1.8">15 gün</button>
-              <button class="duration" type="button" data-days="30" data-multiplier="3">30 gün</button>
+              <button class="duration active" type="button" data-days="7">7 gün</button>
+              <button class="duration" type="button" data-days="15">15 gün</button>
+              <button class="duration" type="button" data-days="30">30 gün</button>
             </div>
-          </div>
-
-          <div class="summary">
-            <div>
-              <div class="summary-label">Tahmini başlangıç fiyatı</div>
-              <div class="summary-price" id="price">150 ₺</div>
-            </div>
-            <div class="secure">● En hızlı</div>
           </div>
 
           <button class="submit" id="orderButton" type="button">WhatsApp'tan Talep Oluştur</button>
@@ -425,37 +390,22 @@
   <script>
     const countrySelect = document.getElementById("country");
     const durationButtons = document.querySelectorAll(".duration");
-    const priceElement = document.getElementById("price");
     let selectedDays = 7;
-    let selectedMultiplier = 1;
-
-    function updatePrice() {
-      const countryMultiplier = Number(countrySelect.selectedOptions[0].dataset.price);
-      const price = Math.round(150 * countryMultiplier * selectedMultiplier);
-      priceElement.textContent = price.toLocaleString("tr-TR") + " ₺";
-    }
 
     durationButtons.forEach((button) => {
       button.addEventListener("click", () => {
         durationButtons.forEach((item) => item.classList.remove("active"));
         button.classList.add("active");
         selectedDays = Number(button.dataset.days);
-        selectedMultiplier = Number(button.dataset.multiplier);
-        updatePrice();
       });
     });
 
-    countrySelect.addEventListener("change", updatePrice);
-
     document.getElementById("orderButton").addEventListener("click", () => {
       const country = countrySelect.value;
-      const price = priceElement.textContent;
-      const message = `Merhaba, ${country} için ${selectedDays} gün süreli sanal numara talep etmek istiyorum. Tahmini fiyat: ${price}`;
+      const message = `Merhaba, ${country} için ${selectedDays} gün süreli sanal numara talep etmek istiyorum.`;
       const url = "https://wa.me/905359750533?text=" + encodeURIComponent(message);
       window.open(url, "_blank", "noopener,noreferrer");
     });
-
-    updatePrice();
   </script>
 </body>
 </html>
